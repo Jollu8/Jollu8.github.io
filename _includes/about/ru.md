@@ -14,6 +14,7 @@
 
 ## Публичные работы
 
-- [Сетевая файловая система на C++](https://github.com/Jollu8/simple-network-file-system). Учебная реализация клиента, сервера и виртуального диска. [Пример диалога с сервером](https://github.com/Jollu8/simple-network-file-system/blob/HEAD/tests/tests.txt).
-- [Электронная таблица](https://github.com/Jollu8/spread-sheet). Дипломный проект с разбором формул, зависимостями между ячейками и кешированием вычислений.
 - [Практикум по системному программированию](https://jollu8.github.io/C-INTERVIEW-QUESTIONS/). Вопросы и задачи по C++, Linux и сетям.
+- [FastRead](https://github.com/Jollu8/fastread). Браузерный RSVP-ридер для TXT, Markdown и PDF с локальной библиотекой и офлайн-режимом.
+- [Life in Bloom](https://jollu8.github.io/life-tutor/). Российская редакция справочника повседневных советов с личным планом и календарём.
+- [Vocoby](https://jollu8.github.io/vocoby/). Англо-русский тренажёр слов с несколькими режимами повторения и сохранением прогресса.

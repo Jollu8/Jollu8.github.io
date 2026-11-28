@@ -14,6 +14,7 @@ I ported the remote control API to Android and Android TV, connected C++ compone
 
 ## Public work
 
-- [Network file system in C++](https://github.com/Jollu8/simple-network-file-system). A course project with a TCP client, a server and a virtual disk. [Example client session](https://github.com/Jollu8/simple-network-file-system/blob/HEAD/tests/tests.txt).
-- [Spreadsheet](https://github.com/Jollu8/spread-sheet). A graduation project covering formula parsing, cell dependencies and cached evaluation.
 - [Systems programming practice](https://jollu8.github.io/C-INTERVIEW-QUESTIONS/). Questions and exercises in Russian on C++, Linux and networking.
+- [FastRead](https://github.com/Jollu8/fastread). A browser-based RSVP reader for TXT, Markdown and PDF with a local library and offline support.
+- [Life in Bloom](https://jollu8.github.io/life-tutor/). A Russian adaptation of practical life guidance with personal plans and calendar events.
+- [Vocoby](https://jollu8.github.io/vocoby/). An English-Russian vocabulary trainer with multiple practice modes and saved progress.
