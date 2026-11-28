@@ -44,12 +44,25 @@ layout: default
                 </ul>
                 <hr style="visibility: hidden;">
 
-                {% if site.disqus_username %}
-                <!-- disqus 评论框 start -->
-                <div class="comment">
-                    <div id="disqus_thread" class="disqus-thread"></div>
-                </div>
-                <!-- disqus 评论框 end -->
+                {% if site.giscus.repo_id and site.giscus.category and site.giscus.category_id != "" %}
+                <section class="post-comments" aria-labelledby="post-comments-title">
+                    <h2 id="post-comments-title" data-en="Comments">Комментарии</h2>
+                    <script src="https://giscus.app/client.js"
+                        data-repo="{{ site.giscus.repo | escape }}"
+                        data-repo-id="{{ site.giscus.repo_id | escape }}"
+                        data-category="{{ site.giscus.category | escape }}"
+                        data-category-id="{{ site.giscus.category_id | escape }}"
+                        data-mapping="pathname"
+                        data-strict="1"
+                        data-reactions-enabled="1"
+                        data-emit-metadata="0"
+                        data-input-position="top"
+                        data-theme="light"
+                        data-lang="ru"
+                        crossorigin="anonymous"
+                        async>
+                    </script>
+                </section>
                 {% endif %}
 
                 {% if site.netease_comment %}
@@ -112,24 +125,6 @@ layout: default
   Tie.loader("aHR0cHM6Ly9hcGkuZ2VudGllLjE2My5jb20vcGMvbGl2ZXNjcmlwdC5odG1s", true);
 </script>
 <!-- 网易云跟帖JS代码 end -->
-{% endif %}
-
-
-{% if site.disqus_username %}
-<!-- disqus 公共JS代码 start (一个网页只需插入一次) -->
-<script type="text/javascript">
-    /* * * CONFIGURATION VARIABLES * * */
-    var disqus_shortname = "{{site.disqus_username}}";
-    var disqus_identifier = "{{page.id}}";
-    var disqus_url = "{{site.url}}{{page.url}}";
-
-    (function() {
-        var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
-        dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
-        (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
-    })();
-</script>
-<!-- disqus 公共JS代码 end -->
 {% endif %}
 
 

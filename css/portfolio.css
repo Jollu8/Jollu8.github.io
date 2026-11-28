@@ -214,6 +214,10 @@ html[data-ui-lang="en"] .en { display: block !important; }
 .article-subtitle { margin: 1.1rem 0; color: var(--muted); font-size: 1.2rem; }
 .byline { margin: 1.25rem 0 0; }
 .byline span { margin-inline: .3rem; }
+.post-comments { margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+.post-comments h2 { margin: 0; color: var(--ink); font-size: clamp(1.7rem, 3vw, 2.2rem); }
+.post-comments .giscus { margin-top: 1rem; }
+.post-comments .giscus-frame { width: 100%; }
 .article-page article .post-container { width: min(46rem, calc(100% - 2 * var(--gutter))); margin-inline: auto; padding: 0; float: none; overflow-wrap: break-word; }
 .article-page article .row { position: relative; }
 .article-page article .catalog-container { position: absolute; right: 0; top: 2rem; }

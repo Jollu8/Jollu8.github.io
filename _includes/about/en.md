@@ -14,7 +14,7 @@ I ported the remote control API to Android and Android TV, connected C++ compone
 
 ## Public work
 
-- [Systems programming practice](https://jollu8.github.io/C-INTERVIEW-QUESTIONS/). Questions and exercises in Russian on C++, Linux and networking.
+- [Systems programming practice](https://jollu8.github.io/computer-systems-atlas/). Questions and exercises in Russian on C++, Linux and networking.
 - [FastRead](https://github.com/Jollu8/fastread). A browser-based RSVP reader for TXT, Markdown and PDF with a local library and offline support.
 - [Life in Bloom](https://jollu8.github.io/life-tutor/). A Russian adaptation of practical life guidance with personal plans and calendar events.
 - [Vocoby](https://jollu8.github.io/vocoby/). An English-Russian vocabulary trainer with multiple practice modes and saved progress.

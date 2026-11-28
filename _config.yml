@@ -57,6 +57,13 @@ kramdown:
 # Disqus settings
 disqus_username: ""
 
+# Giscus comments (GitHub Discussions)
+giscus:
+  repo: "Jollu8/Jollu8.github.io"
+  repo_id: "R_kgDOKh1Cow"
+  category: "Announcements"
+  category_id: "DIC_kwDOKh1Co84DMLT5"
+
 # Netease settings
 netease_comment: false
 

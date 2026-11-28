@@ -14,7 +14,7 @@
 
 ## Публичные работы
 
-- [Практикум по системному программированию](https://jollu8.github.io/C-INTERVIEW-QUESTIONS/). Вопросы и задачи по C++, Linux и сетям.
+- [Практикум по системному программированию](https://jollu8.github.io/computer-systems-atlas/). Вопросы и задачи по C++, Linux и сетям.
 - [FastRead](https://github.com/Jollu8/fastread). Браузерный RSVP-ридер для TXT, Markdown и PDF с локальной библиотекой и офлайн-режимом.
 - [Life in Bloom](https://jollu8.github.io/life-tutor/). Российская редакция справочника повседневных советов с личным планом и календарём.
 - [Vocoby](https://jollu8.github.io/vocoby/). Англо-русский тренажёр слов с несколькими режимами повторения и сохранением прогресса.
