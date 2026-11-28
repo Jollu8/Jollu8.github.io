@@ -299,14 +299,6 @@
         if (siteHeadingSubtitle) {
             siteHeadingSubtitle.textContent = isEnglish ? (siteHeadingSubtitle.dataset.en || englishSubtitle) : (siteHeadingSubtitle.dataset.ru || russianSubtitle);
         }
-
-        var metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc) {
-            var rawDesc = metaDesc.getAttribute('content') || '';
-            if (rawDesc.indexOf('C++ разработчик') !== -1 || rawDesc.indexOf('C++ developer') !== -1) {
-                metaDesc.setAttribute('content', isEnglish ? englishSubtitle : russianSubtitle);
-            }
-        }
     }
 
     function toggleLanguageBlocks(lang) {

@@ -1,19 +1,23 @@
 <head>
+    {% capture default_title %}{% if page.title %}{{ page.title }} - {{ site.SEOTitle }}{% else %}{{ site.SEOTitle }}{% endif %}{% endcapture %}
+    {% assign page_title = page.seo_title | default: default_title %}
+    {% assign description = page.description | default: site.description %}
+    {% assign canonical_url = page.url | replace: 'index.html', '' | absolute_url %}
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+    <meta name="description" content="{{ description | escape }}">
     <meta name="keywords" content="{{ site.keyword }}">
     <meta name="theme-color" content="{{ site.chrome-tab-theme-color }}">
 
     <!-- Open Graph -->
     <meta property="og:title"
-        content="{% if page.title %}{{ page.title }} - {{ site.SEOTitle }}{% else %}{{ site.SEOTitle }}{% endif %}">
+        content="{{ page_title | escape }}">
     {% case page.layout %}
     {% when 'post' %}
     <meta property="og:type" content="article">
-    <meta property="og:description" content="{{ page.excerpt | strip_html | truncate:200 }}">
+    <meta property="og:description" content="{{ page.excerpt | strip_html | truncate:200 | escape }}">
     {% if page.date %}
     <meta property="article:published_time" content="{{ page.date | date: " %Y-%m-%dT%H:%M:%SZ" }}">
     {% endif %}
@@ -26,52 +30,56 @@
     {% else %}
     <meta property="og:type" content="website">
     <meta property="og:description"
-        content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+        content="{{ description | escape }}">
     {% endcase %}
-    <meta property="og:image" content="{{ site.url }}{{ site.sidebar-avatar }}">
-    <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+    <meta property="og:image" content="{{ site.sidebar-avatar | absolute_url }}">
+    <meta property="og:url" content="{{ canonical_url }}">
     <meta property="og:site_name" content="{{ site.SEOTitle }}">
     <meta property="og:locale" content="ru_RU">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title"
-        content="{% if page.title %}{{ page.title }} - {{ site.SEOTitle }}{% else %}{{ site.SEOTitle }}{% endif %}">
+        content="{{ page_title | escape }}">
     <meta name="twitter:description"
-        content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
-    <meta name="twitter:image" content="{{ site.url }}{{ site.sidebar-avatar }}">
+        content="{{ description | escape }}">
+    <meta name="twitter:image" content="{{ site.sidebar-avatar | absolute_url }}">
 
-    <title>{% if page.title %}{{ page.title }} - {{ site.SEOTitle }}{% else %}{{ site.SEOTitle }}{% endif %}</title>
-    <script>
-        (function () {
-            var lang = new URLSearchParams(window.location.search).get('lang');
-            var isEnglish = lang === 'en';
-            var englishBrand = 'Jollu Engineering Notes';
-            var russianBrand = '{{ site.title }}';
-            var englishHome = 'C++ developer in 5G and high-performance systems';
-            var russianHome = 'C++ разработчик в области 5G и высокопроизводительных систем';
-            var englishAbout = 'Professional profile';
-            var russianAbout = 'Профессиональный профиль';
-
-            var brandText = isEnglish ? englishBrand : russianBrand;
-            document.title = document.title.replace('{{ site.SEOTitle }}', brandText);
-            document.querySelectorAll('meta[property="og:site_name"]').forEach(function (meta) {
-                meta.setAttribute('content', brandText);
-            });
-            document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach(function (meta) {
-                meta.setAttribute('content', meta.getAttribute('content').replace('{{ site.SEOTitle }}', brandText));
-            });
-
-            var metaDesc = document.querySelector('meta[name="description"]');
-            if (metaDesc) {
-                var descText = metaDesc.getAttribute('content');
-                if (descText && descText.indexOf('C++ разработчик') !== -1) {
-                    metaDesc.setAttribute('content', isEnglish ? englishHome : russianHome);
-                }
-                if (descText && descText.indexOf('Профессиональный профиль') !== -1) {
-                    metaDesc.setAttribute('content', isEnglish ? englishAbout : russianAbout);
-                }
-            }
-        })();
+    <title>{{ page_title | escape }}</title>
+    {% if page.profile %}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": {{ canonical_url | jsonify }},
+        "mainEntity": {
+            "@type": "Person",
+            "@id": {{ canonical_url | append: '#person' | jsonify }},
+            "name": "Jollu Emiluulu",
+            "alternateName": {{ site.github_username | jsonify }},
+            "jobTitle": "C++ engineer",
+            "worksFor": { "@type": "Organization", "name": "Yadro" },
+            "sameAs": [
+                {{ site.github_username | prepend: "https://github.com/" | jsonify }},
+                {{ site.linkedin_username | prepend: "https://www.linkedin.com/in/" | jsonify }}
+            ]
+        }
+    }
     </script>
+    {% endif %}
+    {% if page.seo_title_en %}
+    <script>
+        if (new URLSearchParams(location.search).get('lang') === 'en') {
+            document.documentElement.lang = 'en';
+            document.title = {{ page.seo_title_en | jsonify }};
+            document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach(function (tag) {
+                tag.content = document.title;
+            });
+            document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').forEach(function (tag) {
+                tag.content = {{ page.description_en | jsonify }};
+            });
+            document.querySelector('meta[property="og:locale"]').content = 'en_US';
+        }
+    </script>
+    {% endif %}
 
     <!-- Web App Manifest -->
     <link rel="manifest" href="{{ site.baseurl }}/pwa/manifest.json">
@@ -80,7 +88,7 @@
     <link rel="shortcut icon" href="{{ site.baseurl }}/img/favicon.ico">
 
     <!-- Canonical URL -->
-    <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
+    <link rel="canonical" href="{{ canonical_url }}">
 
     <!-- Bootstrap Core CSS -->
     <link rel="stylesheet" href="{{ " /css/bootstrap.min.css" | prepend: site.baseurl }}">

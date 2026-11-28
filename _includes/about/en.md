@@ -1,47 +1,19 @@
-My name is Jolu. I am a software engineer with commercial development experience, focused on C++ and systems where
-performance, reliability, and predictable behavior matter.
+I’m Jollu Emiluulu. I work on the 5G NR Layer 2 network stack in C++ on Linux at Yadro. Previously, I developed multimedia clients at TrueConf.
 
----
+[GitHub — Jollu8](https://github.com/Jollu8) · [LinkedIn](https://www.linkedin.com/in/lordjollu)
 
-### Contents:
+## Work experience
 
-- [About me](#about-me)
-- [Work experience](#work-experience)
-- [Projects](#projects)
-- [Engineering expertise](#engineering-expertise)
+**Yadro · C++ engineer · October 2025 to present**
 
-# About me
+I integrate Layer 2 components of the 5G NR stack, debug interactions between network modules, investigate performance and stability issues, and work on integration tests. My everyday tools include C++, C, Python, CMake and Bazel.
 
-- I build production-grade telecom software in C++ on Linux. My current focus is a 5G software stack at the L2 level.
-- I take ownership of integrating network-path components, diagnosing complex interaction issues, and improving the stability of near-real-time systems.
-- I have hands-on experience with network protocols and LTE/NR L2 protocols, as well as C, Python, CMake, and Bazel across the development lifecycle.
-- I apply production engineering practices: clear interfaces, testability, reproducible builds, code review, and disciplined root-cause analysis.
+**TrueConf · C++ client developer · June 2024 to September 2025**
 
-# Work experience
+I ported the remote control API to Android and Android TV, connected C++ components to Java and Kotlin through JNI, and worked on audio and video transport with WebRTC. My work on the Linux client also covered chat, contacts and file transfers.
 
-1. ### Yadro (`C++ Developer, 5G L2`) `2025.10.23-present`:
-	- Developing and integrating components of a 5G software stack at the L2 level.
-	- Debugging network-module interactions and investigating performance and stability issues in Linux environments.
-	- Contributing to testing and maintenance of code running in a near-real-time network path.
-	- Tech stack: C++, C, Python, Linux, CMake, Bazel, network protocols, LTE and NR L2 protocols, Git, unit and integration testing.
+## Public work
 
-2. ### TrueConf (`Software Engineer | NDK`, C++ Client Developer) `2024.06-2025.09.20`:
-	- Ported the remote control API for Android and Android TV TrueConf clients.
-	- Developed the TrueConf C++ client for a Linux-oriented environment and reliable multimedia delivery.
-	- Implemented audio and video streaming, address book, chats, and file transfer functionality.
-	- Integrated C++ components with Java/Kotlin through JNI and handled multimedia transport over WebRTC.
-	- Refactored C++17 code to reduce latency and improve reliability using clang.
-	- Tech stack: C++17/C++20, STL, Java, Kotlin, Linux, CMake, Gradle, Git, TCP, VoIP, gcc/clang, JNI, WebSocket, pipe, and Boost.
-
-# Projects
-
-- [GitHub](https://github.com/Jollu8)
-
-# Engineering expertise
-
-- **Languages and platforms:** C++, C, Python, Rust, Linux
-- **Telecom and networking:** network protocols, LTE and NR L2 protocols, distributed-component interaction, systems programming
-- **Build systems:** CMake, Bazel, Gradle, dependency management, and reproducible builds
-- **Quality and delivery:** unit and integration testing, code review, production issue diagnosis, and root-cause analysis
-- **Architecture:** interface design, multithreaded systems, Reactor, Proactor, Leader/Followers, Active Object, Singleton, and Pimpl
-- **Data and tooling:** MySQL, TCP, WebSocket, Git, CI/CD, Docker, Kubernetes, and AWS
+- [Network file system in C++](https://github.com/Jollu8/simple-network-file-system). A course project with a TCP client, a server and a virtual disk. [Example client session](https://github.com/Jollu8/simple-network-file-system/blob/HEAD/tests/tests.txt).
+- [Spreadsheet](https://github.com/Jollu8/spread-sheet). A graduation project covering formula parsing, cell dependencies and cached evaluation.
+- [Systems programming practice](https://jollu8.github.io/C-INTERVIEW-QUESTIONS/). Questions and exercises in Russian on C++, Linux and networking.
