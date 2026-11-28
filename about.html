@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: default
 title: Джолу (Jollu Emiluulu)
 title_en: Jollu Emiluulu
 seo_title: Джолу (Jollu Emiluulu, Jollu8) — C++-разработчик, 5G NR L2 и Linux
@@ -11,9 +11,14 @@ description: Джолу (Jollu Emiluulu, Jollu8) работает над сте�
 description_en: Jollu Emiluulu (Jollu8) works on the 5G NR Layer 2 stack at Yadro. Previously he developed multimedia clients at TrueConf using JNI and WebRTC.
 header-img: "img/bg-me-2022.jpeg"
 header-mask: 0.3
+hide_header_title: true
 multilingual: true
 ---
 
+<main id="main-content" class="reading-page profile-page">
+  <header class="reading-head">
+    <h1 data-en="About me">Обо мне</h1>
+  </header>
 <div class="zh post-container" lang="ru">
     {% capture about_zh %}{% include about/ru.md %}{% endcapture %}
     {{ about_zh | markdownify }}
@@ -24,6 +29,7 @@ multilingual: true
     {{ about_en | markdownify }}
 </div>
 
+</main>
 
 {% if site.disqus_username %}
 <!-- disqus 评论框 start -->

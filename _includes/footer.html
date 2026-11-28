@@ -1,14 +1,12 @@
-<!-- Footer -->
-<footer>
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
-                <!-- SNS Link -->
-                {% include sns-links.html center=true %}
-
-            </div>
-        </div>
+<footer class="site-footer">
+  <div class="frame footer-inner">
+    <a class="footer-name" href="{{ '/' | relative_url }}" data-en="Jollu Emiluulu">Джолу · Jollu Emiluulu</a>
+    <div class="footer-links">
+      <a href="mailto:{{ site.email }}" data-en="Email">Почта</a>
+      <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+      <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a>
     </div>
+  </div>
 </footer>
 
 <!-- jQuery -->
@@ -20,9 +18,6 @@
 
 <!-- Custom Theme JavaScript -->
 <script src="{{ "/js/hux-blog.min.js " | prepend: site.baseurl }}"></script>
-
-<!-- Simple Jekyll Search -->
-<script src="{{ "/js/simple-jekyll-search.min.js" | prepend: site.baseurl }}"></script>
 
 <!-- Service Worker -->
 {% if site.service-worker %}
@@ -62,49 +57,9 @@
 -->
 
 
-{% if page.plchart %}
-<!-- jquery.tagcloud.js -->
-<script>
-    // https://stackoverflow.com/questions/9975810/make-iframe-automatically-adjust-height-according-to-the-contents-without-using
-    function resizeIframe(obj) {
-        obj.style.height = obj.contentWindow.document.body.scrollHeight + 'px';
-    }
-
-    $(document).ready(function () {
-        var $chart = document.querySelector("#chart");
-        $chart.onload = function () {
-            resizeIframe($chart)
-        }
-        window.addEventListener("resize", () => {
-            resizeIframe($chart)
-        });
-    })
-</script>
+{% if page.url == '/archive/' %}
+<script src="{{ '/js/archive.js' | relative_url }}"></script>
 {% endif %}
-
-
-{% if page.url == '/archive/' or page.title == 'Archive' or page.title == 'Архив' %}
-<!-- jquery.tagcloud.js -->
-<script>
-    async('{{ "/js/jquery.tagcloud.js" | prepend: site.baseurl }}', function () {
-        $.fn.tagcloud.defaults = {
-            //size: {start: 1, end: 1, unit: 'em'},
-            color: { start: '#bbbbee', end: '#2f93b4' },
-        };
-        $('#tag_cloud a').tagcloud();
-    })
-</script>
-<script src='{{ "/js/archive.js" | prepend: site.baseurl }}'></script>
-{% endif %}
-
-<!--fastClick.js -->
-<script>
-    async("//cdnjs.cloudflare.com/ajax/libs/fastclick/1.0.6/fastclick.min.js", function () {
-        var $nav = document.querySelector("nav");
-        if ($nav) FastClick.attach($nav);
-    })
-</script>
-
 
 <!-- Google Analytics -->
 {% if site.ga_track_id %}
@@ -207,193 +162,4 @@
 {% endunless %}
 
 
-<!-- Multi-Lingual -->
-{% if page.multilingual %}
-<!-- Handle Language Change -->
-<script type="text/javascript">
-    // get nodes
-    var $zh = document.querySelectorAll(".zh");
-    var $en = document.querySelectorAll(".en");
-    var $langButtons = document.querySelectorAll(".lang-btn");
-
-    // Changes at v1.8.1: include lang flag as a url query. This interop well with catalog hash anchors.
-    function getLang() {
-        var lang = new URLSearchParams(document.location.search).get("lang");
-        return (lang === "en") ? "en" : "zh";
-    }
-
-    function setLang(newLang) {
-        var params = new URLSearchParams(document.location.search)
-        params.set("lang", newLang)
-        document.location.search = params.toString()  // refresh.
-    }
-
-    function syncLangButtons(lang) {
-        $langButtons.forEach(function (button) {
-            var isActive = (button.dataset.lang === lang);
-            button.classList.toggle("active", isActive);
-            button.setAttribute("aria-pressed", isActive ? "true" : "false");
-        });
-    }
-
-    function applyLangToInternalLinks(lang) {
-        var links = document.querySelectorAll('a[href^="/"]');
-        links.forEach(function (link) {
-            var href = link.getAttribute('href');
-            if (!href || /^https?:\/\//.test(href) || href.indexOf('mailto:') === 0 || href.indexOf('#') === 0) {
-                return;
-            }
-
-            var url = new URL(href, window.location.href);
-            var params = new URLSearchParams(url.search);
-            params.set('lang', lang);
-            url.search = params.toString();
-            link.setAttribute('href', url.pathname + (url.search || ''));
-        });
-
-        var brand = document.getElementById('site-brand');
-        if (brand) {
-            var brandHref = new URL(brand.getAttribute('href') || '/', window.location.href);
-            var brandParams = new URLSearchParams(brandHref.search);
-            brandParams.set('lang', lang);
-            brandHref.search = brandParams.toString();
-            brand.setAttribute('href', brandHref.pathname + (brandHref.search || ''));
-        }
-    }
-
-    function applyUiTranslations(lang) {
-        var isEnglish = lang === "en";
-
-        var homeText = isEnglish ? "Home" : "Главная";
-        var aboutText = isEnglish ? "About me" : "Обо мне";
-        var archiveText = isEnglish ? "Notes" : "Заметки";
-        var featuredText = isEnglish ? "FEATURED TAGS" : "ИЗБРАННЫЕ ТЭГИ";
-        var russianTitle = 'Джолу';
-        var englishTitle = 'Jollu';
-        var russianSubtitle = 'C++ разработчик в области 5G и высокопроизводительных систем';
-        var englishSubtitle = 'C++ developer in 5G and high-performance systems';
-
-        var brand = document.getElementById('site-brand');
-        if (brand) {
-            brand.textContent = isEnglish ? 'Jollu' : 'Джолу';
-        }
-
-        var navHome = document.getElementById('nav-home');
-        var navAbout = document.getElementById('nav-about');
-        var navArchive = document.getElementById('nav-archive');
-        var shortAboutTitle = document.getElementById('short-about-title');
-        var featuredTagsTitle = document.getElementById('featured-tags-title');
-        var siteHeadingTitle = document.querySelector('.site-heading h1');
-        var siteHeadingSubtitle = document.querySelector('.site-heading .subheading');
-
-        if (navHome) navHome.textContent = homeText;
-        if (navAbout) navAbout.textContent = aboutText;
-        if (navArchive) navArchive.textContent = archiveText;
-        if (shortAboutTitle) shortAboutTitle.textContent = aboutText;
-        if (featuredTagsTitle) featuredTagsTitle.textContent = featuredText;
-
-        if (siteHeadingTitle) {
-            siteHeadingTitle.textContent = isEnglish ? (siteHeadingTitle.dataset.en || englishTitle) : (siteHeadingTitle.dataset.ru || russianTitle);
-        }
-
-        if (siteHeadingSubtitle) {
-            siteHeadingSubtitle.textContent = isEnglish ? (siteHeadingSubtitle.dataset.en || englishSubtitle) : (siteHeadingSubtitle.dataset.ru || russianSubtitle);
-        }
-    }
-
-    function toggleLanguageBlocks(lang) {
-        $zh.forEach(function (node) {
-            node.style.display = (lang === "en") ? "none" : "block";
-            node.classList.toggle("active", lang !== "en");
-        });
-
-        $en.forEach(function (node) {
-            node.style.display = (lang === "en") ? "block" : "none";
-            node.classList.toggle("active", lang === "en");
-        });
-    }
-
-    // handle render
-    function _render() {
-        var lang = getLang();
-        syncLangButtons(lang);
-        applyUiTranslations(lang);
-        applyLangToInternalLinks(lang);
-        toggleLanguageBlocks(lang);
-        // interop with catalog 
-        generateCatalog(".catalog-body");
-    }
-
-    // handle language change from navbar buttons
-    function onLanChange(nextLang) {
-        setLang(nextLang);
-    }
-
-    $langButtons.forEach(function (button) {
-        button.addEventListener("click", function () {
-            onLanChange(this.dataset.lang);
-        });
-    });
-
-    // init
-    _render();
-</script>
-{% endif %}
-
-<!-- Simple Jekyll Search -->
-<script>
-    // https://stackoverflow.com/questions/1912501/unescape-html-entities-in-javascript
-    function htmlDecode(input) {
-        var e = document.createElement('textarea');
-        e.innerHTML = input;
-        // handle case of empty input
-        return e.childNodes.length === 0 ? "" : e.childNodes[0].nodeValue;
-    }
-
-    SimpleJekyllSearch({
-        searchInput: document.getElementById('search-input'),
-        resultsContainer: document.getElementById('search-results'),
-        json: '/search.json',
-        searchResultTemplate: '<div class="post-preview item"><a href="{url}"><h2 class="post-title">{title}</h2><h3 class="post-subtitle">{subtitle}</h3><hr></a></div>',
-        noResultsText: 'No results',
-        limit: 50,
-        fuzzy: false,
-        // a hack to get escaped subtitle unescaped. for some reason, 
-        // post.subtitle w/o escape filter nuke entire search.
-        templateMiddleware: function (prop, value, template) {
-            if (prop === 'subtitle' || prop === 'title') {
-                if (value.indexOf("code")) {
-                    return htmlDecode(value);
-                } else {
-                    return value;
-                }
-            }
-        }
-    });
-
-    $(document).ready(function () {
-        var $searchPage = $('.search-page');
-        var $searchOpen = $('.search-icon');
-        var $searchClose = $('.search-icon-close');
-        var $searchInput = $('#search-input');
-        var $body = $('body');
-
-        $searchOpen.on('click', function (e) {
-            e.preventDefault();
-            $searchPage.toggleClass('search-active');
-            var prevClasses = $body.attr('class') || '';
-            setTimeout(function () {
-                $body.addClass('no-scroll');
-            }, 400)
-
-            if ($searchPage.hasClass('search-active')) {
-                $searchClose.on('click', function (e) {
-                    e.preventDefault();
-                    $searchPage.removeClass('search-active');
-                    $body.attr('class', prevClasses);  // from closure 
-                });
-                $searchInput.focus();
-            }
-        });
-    });
-</script>
+<script src="{{ '/js/portfolio.js' | relative_url }}"></script>

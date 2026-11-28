@@ -6,6 +6,7 @@ layout: default
 <!-- <img src="/img/icon_wechat.png" width="0" height="0"> -->
 <!-- <img src="{{ site.baseurl }}/{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.header-img }}{% endif %}" width="0" height="0"> -->
 
+<main id="main-content" class="article-page">
 <!-- Post Header -->
 {% include intro-header.html type='post' %}
 
@@ -27,7 +28,7 @@ layout: default
                     {% if page.previous.url %}
                     <li class="previous">
                         <a href="{{ page.previous.url | prepend: site.baseurl | replace: '//', '/' }}" data-toggle="tooltip" data-placement="top" title="{{page.previous.title}}">
-                        Previous<br>
+                        <span data-en="Previous">Предыдущая запись</span><br>
                         <span>{{page.previous.title}}</span>
                         </a>
                     </li>
@@ -35,7 +36,7 @@ layout: default
                     {% if page.next.url %}
                     <li class="next">
                         <a href="{{ page.next.url | prepend: site.baseurl | replace: '//', '/' }}" data-toggle="tooltip" data-placement="top" title="{{page.next.title}}">
-                        Next<br>
+                        <span data-en="Next">Следующая запись</span><br>
                         <span>{{page.next.title}}</span>
                         </a>
                     </li>
@@ -68,7 +69,7 @@ layout: default
                 <div class="side-catalog">
                     <hr class="hidden-sm hidden-xs">
                     <h5>
-                        <a class="catalog-toggle" href="#">CATALOG</a>
+                        <a class="catalog-toggle" href="#" data-en="Contents">Содержание</a>
                     </h5>
                     <ul class="catalog-body"></ul>
                 </div>
@@ -90,6 +91,7 @@ layout: default
         </div>
     </div>
 </article>
+</main>
 
 <!-- add support for mathjax by voleking-->
 {% if page.mathjax %}
@@ -151,7 +153,7 @@ layout: default
           placement: 'right',
           // icon: '#'
         };
-        anchors.add().remove('.intro-header h1').remove('.subheading').remove('.sidebar-container h5');
+        anchors.add('.post-container h2, .post-container h3, .post-container h4').remove('.subheading').remove('.sidebar-container h5');
     })
 </script>
 <style>

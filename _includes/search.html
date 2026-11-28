@@ -1,18 +1,8 @@
-<!-- Search -->
-<div class="search-page">
-  <div class="search-icon-close-container">
-    <span class="search-icon-close">
-      <i class="fa fa-chevron-down"></i>
-    </span>
+<dialog class="site-search" id="site-search" data-index="{{ '/search.json' | relative_url }}" aria-labelledby="search-title">
+  <div class="search-heading">
+    <h2 id="search-title" data-en="Search notes">Поиск по записям</h2>
+    <form method="dialog"><button class="icon-button close-search" aria-label="Закрыть" data-label-en="Close">×</button></form>
   </div>
-  <div class="search-main container">
-    <div class="row">
-      <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
-        <form></form>
-        <input type="text" id="search-input" placeholder="$ grep...">
-        </form>
-        <div id="search-results" class="mini-post-list"></div>
-      </div>
-    </div>
-  </div>
-</div>
+  <input type="search" id="search-input" aria-labelledby="search-title" placeholder="Название, тема или тег" data-placeholder-en="Title, topic or tag" autocomplete="off" autofocus>
+  <div id="search-results" aria-live="polite"></div>
+</dialog>

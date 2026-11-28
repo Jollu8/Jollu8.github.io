@@ -1,119 +1,23 @@
-<!-- Navigation -->
-{% if page.nav-style == "invert" or page.header-style == "text" %}
-<nav class="navbar navbar-default navbar-custom navbar-fixed-top invert">
-    {% else %}
-    <nav class="navbar navbar-default navbar-custom navbar-fixed-top">
-        {% endif %}
-        <div class="container-fluid">
-            <!-- Brand and toggle get grouped for better mobile display -->
-            <div class="navbar-header page-scroll">
-                <button type="button" class="navbar-toggle" aria-label="Открыть меню" aria-expanded="false">
-                    <span class="sr-only">Toggle navigation</span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <a class="navbar-brand" id="site-brand" href="{{ site.baseurl }}/">{{ site.title }}</a>
-            </div>
-
-            <!-- Collect the nav links, forms, and other content for toggling -->
-            <div id="huxblog_navbar">
-                <div class="navbar-collapse">
-                    <ul class="nav navbar-nav navbar-right">
-                        <li>
-                            <a id="nav-home" href="{{ site.baseurl }}/">Главная</a>
-                        </li>
-                        <li>
-                            <a id="nav-about" href="{{ site.baseurl }}/about/">Обо мне</a>
-                        </li>
-                        <li>
-                            <a id="nav-archive" href="{{ site.baseurl }}/archive/">Заметки</a>
-                        </li>
-                        <li>
-                            <a href="https://github.com/{{ site.github_username }}" rel="noopener">GitHub</a>
-                        </li>
-                        {% if page.multilingual %}
-                        <li class="nav-lang-switch-wrap">
-                            <div class="nav-lang-switch" aria-label="Язык интерфейса">
-                                <button type="button" class="lang-btn active" data-lang="zh" aria-label="Русский язык">RU</button>
-                                <button type="button" class="lang-btn" data-lang="en" aria-label="English language">EN</button>
-                            </div>
-                        </li>
-                        {% endif %}
-                        <li class="search-icon">
-                            <a href="javascript:void(0)">
-                                <i class="fa fa-search" aria-hidden="true"></i>
-                                <span class="sr-only">Поиск</span>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <!-- /.navbar-collapse -->
-        </div>
-        <!-- /.container -->
-    </nav>
-
-    <script>
-        // Drop Bootstarp low-performance Navbar
-        // Use customize navbar with high-quality material design animation
-        // in high-perf jank-free CSS3 implementation
-        var $body = document.body;
-        var $toggle = document.querySelector('.navbar-toggle');
-        var $navbar = document.querySelector('#huxblog_navbar');
-        var $collapse = document.querySelector('.navbar-collapse');
-
-        var __HuxNav__ = {
-            close: function () {
-                $navbar.className = " ";
-                // wait until animation end.
-                setTimeout(function () {
-                    // prevent frequently toggle
-                    if ($navbar.className.indexOf('in') < 0) {
-                        $collapse.style.height = "0px"
-                    }
-                }, 400)
-            },
-            open: function () {
-                $collapse.style.height = "auto"
-                $navbar.className += " in";
-            }
-        }
-
-        // Bind Event
-        $toggle.addEventListener('click', function (e) {
-            if ($navbar.className.indexOf('in') > 0) {
-                __HuxNav__.close()
-                $toggle.setAttribute('aria-expanded', 'false')
-            } else {
-                __HuxNav__.open()
-                $toggle.setAttribute('aria-expanded', 'true')
-            }
-        })
-
-        /**
-         * Since Fastclick is used to delegate 'touchstart' globally
-         * to hack 300ms delay in iOS by performing a fake 'click',
-         * Using 'e.stopPropagation' to stop 'touchstart' event from 
-         * $toggle/$collapse will break global delegation.
-         * 
-         * Instead, we use a 'e.target' filter to prevent handler
-         * added to document close HuxNav.  
-         *
-         * Also, we use 'click' instead of 'touchstart' as compromise
-         */
-        document.addEventListener('click', function (e) {
-            if (e.target == $toggle) return;
-            if (e.target.className == 'icon-bar') return;
-            __HuxNav__.close();
-        })
-    </script>
+<nav class="site-nav" aria-label="Навигация" data-label-en="Navigation">
+  <div class="frame nav-inner">
+    <a class="site-identity" href="{{ '/' | relative_url }}">
+      <span class="monogram" aria-hidden="true">J8</span><span data-en="Jollu">Джолу</span>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="{{ '/' | relative_url }}#work" data-en="Projects">Проекты</a>
+      <a href="{{ '/about/' | relative_url }}" data-en="About me"{% if page.profile %} aria-current="page"{% endif %}>Обо мне</a>
+      <a href="{{ '/archive/' | relative_url }}" data-en="Notes"{% if page.url == '/archive/' %} aria-current="page"{% endif %}>Заметки</a>
+      <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+    </div>
+    <div class="nav-tools">
+      {% if page.multilingual %}
+      <div class="locale-picker" role="group" aria-label="Язык" data-label-en="Language">
+        <a href="?lang=ru" data-locale="ru" lang="ru" aria-label="Русский" aria-current="true">RU</a>
+        <a href="?lang=en" data-locale="en" lang="en" aria-label="English">EN</a>
+      </div>
+      {% endif %}
+      <button type="button" class="icon-button search-trigger" aria-label="Поиск" data-label-en="Search" aria-haspopup="dialog"><span class="search-glyph" aria-hidden="true"></span></button>
+      <button type="button" class="icon-button menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Меню" data-label-en="Menu"><span class="menu-glyph" aria-hidden="true"></span></button>
+    </div>
+  </div>
 </nav>
-
-<script>
-    (function () {
-        var isEnglish = new URLSearchParams(window.location.search).get('lang') === 'en';
-        var brand = document.getElementById('site-brand');
-        if (brand && isEnglish) brand.textContent = 'Jollu Engineering Notes';
-    })();
-</script>

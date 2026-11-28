@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: default
 title: Джолу
 title_en: Jollu Emiluulu
 seo_title: Джолу (Jollu Emiluulu) — C++, Linux и сети
@@ -11,38 +11,80 @@ description_en: Jollu Emiluulu (Jollu8) works on the 5G NR Layer 2 stack at Yadr
 multilingual: true
 ---
 
-<section class="zh post-container" lang="ru">
-    <p>Я Джолу. В Yadro разрабатываю и отлаживаю компоненты стека 5G NR L2 на C++ под Linux. Раньше работал над мультимедийными клиентами TrueConf.</p>
-    <p><a href="{{ '/about/' | relative_url }}">Об опыте работы</a></p>
+<main id="main-content">
+  <section class="portfolio-hero frame">
+    <div class="hero-copy">
+      <p class="stack-label">C++ <span>/</span> Linux <span>/</span> 5G NR L2</p>
+      <h1><span data-en="Systems">Системный</span><span data-en="engineer">разработчик</span></h1>
+      <p class="hero-intro" data-en="I’m Jollu. At Yadro I develop and debug the 5G stack on Linux. Previously, I built multimedia clients at TrueConf.">Я Джолу. В Yadro разрабатываю и отлаживаю стек 5G под Linux. Раньше работал над мультимедийными клиентами в TrueConf.</p>
+      <div class="hero-actions">
+        <a class="primary-action" href="#work" data-en="View projects">Смотреть проекты</a>
+        <a class="text-link" href="mailto:{{ site.email }}" data-en="Email me">Написать мне</a>
+      </div>
+    </div>
+    <img class="hero-portrait" src="{{ '/img/avatar-jollu.jpeg' | relative_url }}" width="960" height="1280" alt="Джолу" fetchpriority="high">
+  </section>
 
-    <h2>Избранные работы</h2>
-    <p><a href="{% post_url 2026-11-28-c-interview-questions %}">Практикум по системному программированию</a>. База вопросов и практических задач по C++, Linux, сетям и системной разработке с адаптивным веб-тренажёром.</p>
-    <p><a href="{% post_url 2026-11-28-fastread %}">FastRead</a>. RSVP-приложение для чтения текстовых документов и PDF по одному слову в центре экрана.</p>
-    <p><a href="{% post_url 2026-11-28-life-tutor %}">Life in Bloom</a>. Российская редакция справочника повседневных советов с личным планом и календарём событий.</p>
-    <p><a href="{% post_url 2026-11-28-vocoby %}">Vocoby</a>. Тренажёр английских слов с подборками по уровням и несколькими режимами повторения.</p>
+  <section id="work" class="work-section">
+    <div class="frame">
+      <h2 class="section-title" data-en="Selected work">Избранные работы</h2>
+      <div class="work-grid">
+        <a class="work-card" href="{% post_url 2026-11-28-c-interview-questions %}">
+          <div class="work-art practice-art" aria-hidden="true">
+            <div class="practice-cover"><small>C++</small><span>Что такое RAII?</span></div>
+          </div>
+          <div class="work-copy">
+            <h3 data-en="Systems programming practice">Практикум по системному программированию</h3>
+            <p data-en="Questions and hands-on exercises in C++, Linux and networking, with a browser-based trainer in Russian.">Вопросы и задачи по C++, Linux и сетям с веб-тренажёром для самостоятельной практики.</p>
+          </div>
+        </a>
+        <a class="work-card" href="{% post_url 2026-11-28-fastread %}">
+          <div class="work-art reader-art" aria-hidden="true">
+            <div class="reader-sample"><span>внима</span><b>т</b><span>ельно</span></div>
+          </div>
+          <div class="work-copy">
+            <h3>FastRead</h3>
+            <p data-en="A reader that displays one word at a time. Open a text or PDF and pick up where you left off, even offline.">Ридер, который показывает по одному слову. Открывает текст и PDF, запоминает позицию и работает офлайн.</p>
+          </div>
+        </a>
+        <a class="work-card" href="{% post_url 2026-11-28-life-tutor %}">
+          <div class="work-art life-art" aria-hidden="true">
+            <div class="life-board">
+              <div class="life-board-heading"><span>DAILY GUIDE</span><b>619</b></div>
+              <strong>Life in Bloom</strong>
+              <ul class="life-checklist">
+                <li><i></i><span>Plan your week</span></li>
+                <li><i></i><span>Find a local event</span></li>
+                <li><i></i><span>Keep a small habit</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="work-copy">
+            <h3>Life in Bloom</h3>
+            <p data-en="A practical guide with a personal planner and calendar.">Справочник повседневных советов с личным планом и календарём.</p>
+          </div>
+        </a>
+        <a class="work-card" href="{% post_url 2026-11-28-vocoby %}">
+          <div class="work-art vocoby-art" aria-hidden="true">
+            <div class="vocoby-card">
+              <div class="vocoby-card-top"><span>A1 — C1</span><span>EN&nbsp; → &nbsp;RU</span></div>
+              <strong>serendipity</strong>
+              <small>/ˌser.ənˈdɪp.ə.ti/</small>
+              <div class="vocoby-translation">счастливая случайность</div>
+            </div>
+          </div>
+          <div class="work-copy">
+            <h3>Vocoby</h3>
+            <p data-en="An English vocabulary trainer with collections by level and several practice modes.">Тренажёр английских слов с подборками по уровням и несколькими режимами практики.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
 
-    <h2>Заметки</h2>
-    <ul>
-        <li><a href="{% post_url 2023-10-19-analise-array %}">Как устроен массив в реализации libstdc++ из GCC 4.9.1</a></li>
-        <li><a href="{% post_url 2024-02-19-merge-sort %}">Рекурсивная сортировка слиянием</a></li>
-    </ul>
-    <p><a href="{{ '/archive/' | relative_url }}">Все записи</a></p>
-</section>
-
-<section class="en post-container" lang="en">
-    <p>I’m Jollu Emiluulu. At Yadro I develop and debug components of the 5G NR Layer 2 stack in C++ on Linux. Previously, I worked on multimedia clients at TrueConf.</p>
-    <p><a href="{{ '/about/' | relative_url }}?lang=en">Work experience</a></p>
-
-    <h2>Selected work</h2>
-    <p><a href="{% post_url 2026-11-28-c-interview-questions %}">Systems programming practice</a>. A Russian-language question bank and exercise collection for C++, Linux, networking and systems development.</p>
-    <p><a href="{% post_url 2026-11-28-fastread %}">FastRead</a>. An RSVP reader that displays text and PDF documents one word at a time in the centre of the screen.</p>
-    <p><a href="{% post_url 2026-11-28-life-tutor %}">Life in Bloom</a>. A Russian adaptation of practical life guidance with personal plans and calendar events.</p>
-    <p><a href="{% post_url 2026-11-28-vocoby %}">Vocoby</a>. An English vocabulary trainer with CEFR-level collections and several repetition modes.</p>
-
-    <h2>Notes in Russian</h2>
-    <ul>
-        <li><a href="{% post_url 2023-10-19-analise-array %}">Inside the array implementation in GCC 4.9.1’s libstdc++</a></li>
-        <li><a href="{% post_url 2024-02-19-merge-sort %}">Recursive merge sort</a></li>
-    </ul>
-    <p><a href="{{ '/archive/' | relative_url }}">All notes</a></p>
-</section>
+  <section class="notes-section frame">
+    <div class="section-heading"><h2 class="section-title" data-en="Notes in Russian">Заметки</h2><a class="text-link" href="{{ '/archive/' | relative_url }}" data-en="All notes">Все записи</a></div>
+    <a class="note-row" href="{% post_url 2023-10-19-analise-array %}"><span data-en="Inside the array implementation in GCC 4.9.1’s libstdc++">Как устроен массив в реализации libstdc++ из GCC 4.9.1</span><time datetime="2023-10-19">2023</time></a>
+    <a class="note-row" href="{% post_url 2024-02-19-merge-sort %}"><span data-en="Recursive merge sort">Рекурсивная сортировка слиянием</span><time datetime="2024-02-19">2024</time></a>
+  </section>
+</main>

@@ -65,10 +65,15 @@
     }
     </script>
     {% endif %}
+    <script>
+        if (new URLSearchParams(location.search).get('lang') === 'en') {
+            document.documentElement.dataset.uiLang = 'en';
+            {% if page.multilingual %}document.documentElement.lang = 'en';{% endif %}
+        }
+    </script>
     {% if page.seo_title_en %}
     <script>
         if (new URLSearchParams(location.search).get('lang') === 'en') {
-            document.documentElement.lang = 'en';
             document.title = {{ page.seo_title_en | jsonify }};
             document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach(function (tag) {
                 tag.content = document.title;
@@ -91,10 +96,11 @@
     <link rel="canonical" href="{{ canonical_url }}">
 
     <!-- Bootstrap Core CSS -->
-    <link rel="stylesheet" href="{{ " /css/bootstrap.min.css" | prepend: site.baseurl }}">
+    <link rel="stylesheet" href="{{ '/css/bootstrap.min.css' | relative_url }}">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{{ " /css/hux-blog.css" | prepend: site.baseurl }}">
+    <link rel="stylesheet" href="{{ '/css/hux-blog.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/css/portfolio.css' | relative_url }}">
 
     <!-- Custom Fonts -->
     <!-- <link href="http://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->

@@ -3,7 +3,7 @@
     @param {boolean} short
 {% endcomment %}
 
-{% if include.type == 'post' or include.type == 'page' %}
+{% if include.type == 'page' %}
 <style type="text/css">
     header.intro-header{
         position: relative;
@@ -23,34 +23,13 @@
 {% endif %}
 
 {% if include.type == 'post' %}
-{% if page.header-style == 'text' %}
-<header class="intro-header style-text" >
-{% else %}
-<header class="intro-header" >
-{% endif %}
-    <div class="header-mask"></div>
-    {% if page.header-img-credit %}
-    <div class="header-img-credit">
-        Image by <a href="//{{page.header-img-credit-href}}">{{page.header-img-credit}}</a>
+<header class="reading-page article-head">
+    <div class="article-tags">
+        {% for tag in page.tags %}<a href="{{ '/archive/' | relative_url }}?tag={{ tag | url_encode }}">{{ tag }}</a>{% endfor %}
     </div>
-    {% endif %}
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
-                <div class="post-heading">
-                    <div class="tags">
-                        {% for tag in page.tags %}
-                        <a class="tag" href="{{ site.baseurl }}/archive/?tag={{ tag | url_encode }}" title="{{ tag }}">{{ tag }}</a>
-                        {% endfor %}
-                    </div>
-                    <h1>{{ page.title }}</h1>
-                    {% comment %} always create a h2 for keeping the margin {% endcomment %}
-                    <h2 class="subheading">{{ page.subtitle }}</h2>
-                    <span class="meta">Posted by {% if page.author %}{{ page.author }}{% else %}{{ site.title }}{% endif %} on {{ page.date | date: "%B %-d, %Y" }}</span>
-                </div>
-            </div>
-        </div>
-    </div>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.subtitle %}<p class="article-subtitle">{{ page.subtitle | escape }}</p>{% endif %}
+    <p class="byline">{{ page.author | default: site.title }} <span aria-hidden="true">·</span> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d.%m.%Y" }}</time></p>
 </header>
 {% endif %}
 
@@ -106,7 +85,9 @@
         {% endif %}
           {% assign heading = page.title | default: site.title %}
           {% assign subtitle = page.subtitle | default: page.description | default: site.description %}
+          {% unless page.hide_header_title %}
           <h1 id="page-main-title" data-ru="{{ heading | escape }}" data-en="{{ page.title_en | default: heading | escape }}">{{ heading | escape }}</h1>
+          {% endunless %}
           <span id="page-main-subtitle" class="subheading" data-ru="{{ subtitle | escape }}" data-en="{{ page.subtitle_en | default: subtitle | escape }}">{{ subtitle | escape }}</span>
         </div>
       </div>
